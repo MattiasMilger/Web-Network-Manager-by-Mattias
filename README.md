@@ -36,14 +36,24 @@ Open `index.html` in a modern browser. No build tools or dependencies required.
 
 ## Project Structure
 Web Network Manager by Mattias/
-├── index.html              # Structure, styling, and application logic (single file)
+├── index.html              # Page structure
+├── style.css               # Design tokens, theming and all styling
+├── data.js                 # Constants, state, utilities, data model, migrations, storage, domain logic
+├── ui.js                   # Rendering, dialogs and forms, network map, subnets, Info and Data Config
+├── events.js               # Event handlers, import, drag and drop, startup
 └── README.md               # This file
 
 ### Module Responsibilities
 
 | Module | Purpose |
 |---|---|
-| `index.html` | UI layout, CSS design tokens and theming, host form, endpoint and link building, update tracking, log, drag-and-drop ordering, search and filters, message banners, Help & Info, JSON / Markdown export and import |
+| `index.html` | Page layout; loads the stylesheet and the scripts |
+| `style.css` | CSS design tokens, dark / light theming, cards, modal, message banners |
+| `data.js` | Constants and shared state, helpers (escaping, IP / subnet maths), validation and sanitising, schema migrations, `localStorage` load / save, endpoint URLs, schedules, Markdown export |
+| `ui.js` | Host cards and the list, modal framework, host / log forms, network map, subnet manager, Help & Info, Data Config |
+| `events.js` | Click, input and keyboard handlers, JSON import and merge, drag-and-drop ordering, theme, cross-tab sync, startup |
+
+The scripts are plain (non-module) scripts that share one global scope, so the app still works when `index.html` is opened directly from disk. They must load in the order above.
 
 ## How It Works
 
@@ -71,7 +81,7 @@ Web Network Manager by Mattias/
 
 ### Changing the data format
 
-1. Bump `SCHEMA` in `index.html`.
+1. Bump `SCHEMA` in `data.js`.
 2. Add `MIGRATIONS[<previous version>]`, a function that turns the stored data of the previous version into the new shape.
 3. Keep `sanitize()` tolerant of missing fields, since it runs on all loaded and imported data.
 4. Test with data saved by the previous release.
