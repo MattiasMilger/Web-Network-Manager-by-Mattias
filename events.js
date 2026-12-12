@@ -93,6 +93,7 @@ $('#overlay').onclick = e => {
   const le = e.target.closest('[data-ledit]');
   if (le) { mapDraft.editId = le.dataset.ledit; openMap(); return; }
   if (e.target.closest('[data-canceledit]')) { mapDraft.editId = ''; openMap(); return; }
+  if (e.target.id === 'f-emoji') { const p = $('#emoji-pick'), open = p.classList.toggle('hide') === false; e.target.setAttribute('aria-expanded', open); return; }
   const sb = e.target.closest('.step-btn'); if (sb) return stepPicker(sb);
   const ps = e.target.closest('[data-preset]');
   if (ps) { netSet(ps.closest('.nrow'), ps.dataset.preset); dirty = true; return; }
@@ -101,6 +102,7 @@ $('#overlay').onclick = e => {
     const f = chip.dataset.row ? chip.closest('.arow,.srow,.drow,.nrow').querySelector(chip.dataset.row) : $('#' + chip.dataset.fill);
     f.value = chip.hasAttribute('data-append') && f.value.trim() ? f.value.replace(/[,\s]*$/, '') + ', ' + chip.dataset.v : chip.dataset.v;
     f.focus(); dirty = true;
+    if (f.id === 'f-emoji') { $('#emoji-pick').classList.add('hide'); f.setAttribute('aria-expanded', 'false'); }
     const ar = f.closest('.arow'), nr = f.closest('.nrow'), ap = f.closest('.amount-picker'); if (ar) addrHint(ar); if (nr) netRefresh(nr); else if (ap) paintPicker(ap);
     return;
   }

@@ -128,8 +128,8 @@ function openHost(id) {
   const fs = (t, open, body) => `<details class="fs"${open ? ' open' : ''}><summary>${t}</summary><div class="fsb">${body}</div></details>`;
   openModal(`${modalHead(id ? 'Edit Host' : 'Add Host')}
     <div class="row"><div><label for="f-name">Name *</label><input id="f-name" value="${esc(h.name)}" placeholder="proxmox-01"></div>
-    <div style="flex:0 0 110px"><label for="f-emoji">Symbol</label><input id="f-emoji" value="${esc(h.emoji)}" placeholder="🖥️"></div></div>
-    ${fs('Choose symbol', false, chips('emoji', EMOJI, 'e'))}
+    <div style="flex:0 0 110px"><label for="f-emoji">Symbol</label><input id="f-emoji" value="${esc(h.emoji)}" placeholder="🖥️" title="Click to choose a symbol, or type your own" aria-controls="emoji-pick" aria-expanded="false" autocomplete="off" style="cursor:pointer"></div></div>
+    <div id="emoji-pick" class="hide" style="margin-top:6px">${chips('emoji', EMOJI, 'e')}</div>
     ${fs('Classification', true, `<div class="row"><div><label for="f-role">Role</label><input id="f-role" value="${esc(h.role)}" placeholder="Hypervisor">${chips('role', used('role'), '', 'Used before:')}</div>
       </div>
       <div class="row"><div><label for="f-os">OS / platform</label><input id="f-os" value="${esc(h.os)}" placeholder="Debian 12">${chips('os', used('os'), '', 'Used before:')}</div>
